@@ -24,7 +24,7 @@ for(const file of walk('dist').filter(p=>p.endsWith('.html'))){
  if(route==='/case-studies/sfc-surf-school/') html=html.replace(/<link\s+rel=["']canonical["'][^>]*>/i,`<link rel="canonical" href="${canonicalOrigin}/case-studies/sfc-surf-school/"/>`);
  // Its contrast fixes (site standards 2026-09-24) go in the head too; the archived body is untouched.
  if(route==='/case-studies/sfc-surf-school/') html=html.replace(/<head>/i,`<head>\n<script>${themeScript}</script>`).replace('</head>',`${alternates(route).map(([l,p])=>`<link rel="alternate" hreflang="${l}" href="${canonicalOrigin}${p}"/>`).join('')}<style>${readFileSync('site/styles/sfc-report-a11y.css','utf8').replace(/\/\*[\s\S]*?\*\//g,'').trim()}</style></head>`);
- if(indexable){html=html.replace('</head>',`<script async src="https://www.googletagmanager.com/gtag/js?id=G-HCKYWCZQ8E"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-HCKYWCZQ8E');</script></head>`);}
+ if(indexable){html=html.replace('</head>',`<script async src="https://www.googletagmanager.com/gtag/js?id=G-6RG99NC90F"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-6RG99NC90F');</script></head>`);}
  writeFileSync(file,html);
 }
 writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+[...eligible].map(p=>`<url><loc>${canonicalOrigin}${p}</loc>${alternates(p).map(([l,a])=>`<xhtml:link rel="alternate" hreflang="${l}" href="${canonicalOrigin}${a}"/>`).join('')}</url>`).join('')+'</urlset>');

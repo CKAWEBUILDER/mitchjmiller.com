@@ -150,7 +150,7 @@ for (const route of manifest.routes) {
   if (types.includes('INVALID')) fail(route.path, 'invalid JSON-LD');
   if (types.length) tick('jsonLdDocuments');
 }
-if (release && !home.includes('G-HCKYWCZQ8E')) fail('/', 'GA4 missing in release mode');
+if (release && !home.includes('G-6RG99NC90F')) fail('/', 'GA4 missing in release mode');
 
 // 5. Services content and home hero image.
 const servicesText = text(body(services).match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || '');

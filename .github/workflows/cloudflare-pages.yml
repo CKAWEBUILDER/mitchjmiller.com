@@ -1,8 +1,8 @@
 # Deploys the production build (build:release-candidate, the same artifact gh-pages served) to the
 # Cloudflare Pages project `mitchjmiller-com` on every push to main.
 #
-# Skipped until the repository secrets CLOUDFLARE_API_TOKEN (Pages: Edit) and CLOUDFLARE_ACCOUNT_ID
-# (e956c778b32a922cca488cfdb46fbec8) exist, so pushes stay green instead of failing.
+# Skipped until the repository secret CLOUDFLARE_API_TOKEN (Pages: Edit) exists, so pushes stay green
+# instead of failing. The account id is not a secret.
 #
 # Cloudflare Pages replaces GitHub Pages as production for mj2.pro. Attach mj2.pro to this project
 # before switching DNS; GitHub Pages is unpublished only after Cloudflare serves mj2.pro.
@@ -31,13 +31,12 @@ jobs:
         id: gate
         env:
           CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          if [ -n "$CF_TOKEN" ] && [ -n "$CF_ACCOUNT" ]; then
+          if [ -n "$CF_TOKEN" ]; then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           else
             echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set; skipping the Cloudflare Pages deploy."
+            echo "CLOUDFLARE_API_TOKEN not set; skipping the Cloudflare Pages deploy."
           fi
 
       - uses: actions/checkout@v4
@@ -62,5 +61,6 @@ jobs:
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          accountId: e956c778b32a922cca488cfdb46fbec8
+          wranglerVersion: "4.147.0"
           command: pages deploy dist --project-name mitchjmiller-com --branch main --commit-hash ${{ github.sha }}

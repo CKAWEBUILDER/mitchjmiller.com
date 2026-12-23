@@ -23,7 +23,7 @@ const base = args.base || 'http://127.0.0.1:5193';
 const dist = resolve(args.dist || 'dist');
 const out = resolve(args.out || 'docs/redesign-2026-09-14/qa/crawl.json');
 const manifest = JSON.parse(readFileSync('docs/implementation-2026-09-11/route-manifest.json', 'utf8'));
-const GA = 'G-HCKYWCZQ8E';
+const GA = 'G-6RG99NC90F';
 const canonicalOrigin = 'https://mj2.pro';
 const minText = { general: 300, case: 700, article: 1500, note: 1500, placeholder: 40, added: 400 };
 
@@ -76,7 +76,7 @@ for (const route of manifest.routes) {
   const robots = tags(html, 'meta').map(attrs).filter(m => m.name?.toLowerCase() === 'robots');
   const policy = robots.map(r => r.content?.toLowerCase()).join(' | ');
   record(scope, indexable ? 'robots index,follow (no noindex)' : 'robots noindex (placeholder)', robots.length === 1 && (indexable ? /\bindex\b/.test(policy) && !/noindex/.test(policy) : /noindex/.test(policy)), policy);
-  const gaLoaders = (html.match(/googletagmanager\.com\/gtag\/js\?id=G-HCKYWCZQ8E/g) || []).length;
+  const gaLoaders = (html.match(/googletagmanager\.com\/gtag\/js\?id=G-6RG99NC90F/g) || []).length;
   record(scope, indexable ? 'GA4 loader exactly once' : 'GA4 loader absent on noindex page', indexable ? gaLoaders === 1 : gaLoaders === 0, `${gaLoaders} loader(s), id present: ${html.includes(GA)}`);
   const images = tags(body, 'img').map(attrs);
   const missingAlt = images.filter(img => !('alt' in img));

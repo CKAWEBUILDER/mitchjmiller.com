@@ -142,7 +142,7 @@ for (const file of htmlFiles) {
   }
   const analytics = /googletagmanager\.com\/gtag|google-analytics\.com|gtag\s*\(\s*['"]config/i.test(html);
   if (!release && analytics) fail(route, 'analytics would send unwanted staging traffic');
-  if (indexable && !html.includes('G-HCKYWCZQ8E')) fail(route, 'production analytics ID missing from local release candidate');
+  if (indexable && !html.includes('G-6RG99NC90F')) fail(route, 'production analytics ID missing from local release candidate');
   if (indexable && [...html.matchAll(/googletagmanager\.com\/gtag/g)].length !== 1) fail(route, 'expected exactly one analytics loader');
   if (canonicalRoutes.has(route)) {
     const canonical = attrTags(html, 'link').filter(link => link.rel === 'canonical');

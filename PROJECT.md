@@ -1,5 +1,15 @@
 **Roadmap:** [docs/roadmap.md](docs/roadmap.md) holds the objectives, the Now / Next / Later plan and Mitch's open decisions (updated 2026-10-01). This file stays the release log.
 
+# ON MAIN, NOT YET LIVE — December 23, 2026: mj2.pro GA4 property, Search Console tag, lockfile (Claude Code, cloud session)
+
+| Item | Value |
+|---|---|
+| What | GA4 `G-6RG99NC90F` replaces `G-HCKYWCZQ8E` ([PR 6](https://github.com/CKAWEBUILDER/mitchjmiller.com/pull/6)); `google-site-verification` meta on the home page; `package-lock.json` repaired (`npm ci` failed with npm 10, which would also have failed the Cloudflare workflow). |
+| Hosting, measured 2026-12-23 | `https://mj2.pro/` answers from **Cloudflare**, not GitHub Pages: its HTML differs from gh-pages `2df12f5` and lacks the October 13 content (old headline, no FAQ). A gh-pages push does not change the live site. RELEASE-READY.md steps 5 and 6 are out of date. |
+| Release path | `.github/workflows/cloudflare-pages.yml` on push to `main`, but it skips every deploy step (and still reports success) until the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` exist. |
+| QA | typecheck and `build:release-candidate` PASS; new ID in 74 documents, old ID in 0. Browser QA not run. |
+| Next | Add the two secrets, run the workflow, check the live home page for both tags. |
+
 # ON MAIN, NOT YET RELEASED — October 13, 2026: narration code removed (Claude Code, cloud session)
 
 | Item | Value |

@@ -1,0 +1,4 @@
+private-assets/
+.local/
+.dev.vars
+.wrangler/

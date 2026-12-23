@@ -1,3 +1,7 @@
+# SOURCE PREPARED — December 23, 2026: isolated private review area
+
+An owner-authorized private client-area service is being prepared as a separate Cloudflare Worker. Source is in `cloudflare/blockhouse-private-drafts/`; client assets and credentials are deliberately excluded from Git. A new empty Hello World service was created through the Cloudflare dashboard; no private files, secrets or mj2.pro route are live yet. Functional checks cover unavailable state, signed-out access, authorized sign-in and file access, and signout. Detailed continuation: [private-area handoff](handoffs/2026-12-23-private-client-area.md). This change does not deploy the main public site or alter DNS. Existing GA4/Search Console release work below remains pending.
+
 **Roadmap:** [docs/roadmap.md](docs/roadmap.md) holds the objectives, the Now / Next / Later plan and Mitch's open decisions (updated 2026-10-01). This file stays the release log.
 
 # ON MAIN, NOT YET LIVE — December 23, 2026: mj2.pro GA4 property, Search Console tag, lockfile (Claude Code, cloud session)

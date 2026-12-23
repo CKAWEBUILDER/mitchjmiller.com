@@ -1,0 +1,13 @@
+{
+  "name": "mj2-blockhouse-private-drafts",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-23",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {"pattern":"mj2.pro/blockhousemasonry", "zone_name":"mj2.pro"},
+    {"pattern":"mj2.pro/blockhousemasonry/*", "zone_name":"mj2.pro"}
+  ],
+  "assets": {"directory":"./private-assets", "binding":"ASSETS", "run_worker_first":true, "html_handling":"none", "not_found_handling":"none"},
+  "observability": {"enabled":false}
+}
